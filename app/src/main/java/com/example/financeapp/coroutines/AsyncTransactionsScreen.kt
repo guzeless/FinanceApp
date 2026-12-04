@@ -35,16 +35,16 @@ internal fun AsyncTransactionsScreen(viewModel: AsyncTransactionsViewModel, onOp
             .background(MaterialTheme.colorScheme.background)
             .windowInsetsPadding(WindowInsets.safeDrawing)
             .verticalScroll(rememberScrollState())
-            .padding(24.dp),
-        verticalArrangement = Arrangement.spacedBy(12.dp),
+            .padding(20.dp),
+        verticalArrangement = Arrangement.spacedBy(10.dp),
     ) {
-        Text(stringResource(R.string.async_title), style = MaterialTheme.typography.headlineMedium)
+        Text(stringResource(R.string.async_title), style = MaterialTheme.typography.headlineSmall)
         TextButton(onClick = onOpenLegacy) { Text(stringResource(R.string.async_open_legacy)) }
 
-        val loadLabel = if (state == AsyncTransactionsState.Error) R.string.async_retry else R.string.async_load
-        val canLoad = state != AsyncTransactionsState.Loading
-        Button(onClick = { viewModel.load() }, enabled = canLoad) { Text(stringResource(loadLabel)) }
-        OutlinedButton(onClick = { viewModel.load(shouldFail = true) }, enabled = canLoad) {
+        val buttonText = if (state == AsyncTransactionsState.Error) R.string.async_retry else R.string.async_load
+        val isLoadEnabled = state != AsyncTransactionsState.Loading
+        Button(onClick = { viewModel.load() }, enabled = isLoadEnabled) { Text(stringResource(buttonText)) }
+        OutlinedButton(onClick = { viewModel.load(shouldFail = true) }, enabled = isLoadEnabled) {
             Text(stringResource(R.string.async_simulate_error))
         }
 

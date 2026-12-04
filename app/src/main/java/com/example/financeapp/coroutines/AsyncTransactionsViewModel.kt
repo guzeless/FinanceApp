@@ -19,17 +19,17 @@ internal sealed interface AsyncTransactionsState {
 
 internal class AsyncTransactionsViewModel : ViewModel() {
     private val repository = FakeTransactionsRepository()
-    private val mutableState = MutableStateFlow<AsyncTransactionsState>(AsyncTransactionsState.Idle)
-    val state: StateFlow<AsyncTransactionsState> = mutableState.asStateFlow()
+    private val _state = MutableStateFlow<AsyncTransactionsState>(AsyncTransactionsState.Idle)
+    val state: StateFlow<AsyncTransactionsState> = _state.asStateFlow()
 
-    private var loadJob: Job? = null
+    private var activeJob: Job? = null
 
     fun load(shouldFail: Boolean = false) {
-        if (loadJob?.isActive == true) return
+        if (activeJob?.isActive == true) return
 
-        loadJob = viewModelScope.launch {
-            mutableState.value = AsyncTransactionsState.Loading
-            mutableState.value = try {
+        activeJob = viewModelScope.launch {
+            _state.value = AsyncTransactionsState.Loading
+            _state.value = try {
                 AsyncTransactionsState.Content(repository.load(shouldFail))
             } catch (expected: IOException) {
                 AsyncTransactionsState.Error
@@ -38,9 +38,9 @@ internal class AsyncTransactionsViewModel : ViewModel() {
     }
 
     fun cancelLoad() {
-        if (loadJob?.isActive != true) return
+        if (activeJob?.isActive != true) return
 
-        loadJob?.cancel()
-        mutableState.value = AsyncTransactionsState.Idle
+        activeJob?.cancel()
+        _state.value = AsyncTransactionsState.Idle
     }
 }

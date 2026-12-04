@@ -25,8 +25,8 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 
-private const val DEMO_INCOME_AMOUNT = 500
-private const val DEMO_EXPENSE_AMOUNT = 250
+private const val DEMO_INCOME_AMOUNT = 1_000
+private const val DEMO_EXPENSE_AMOUNT = 400
 
 @Composable
 @Suppress("FunctionNaming")
@@ -41,7 +41,7 @@ internal fun FinanceAppScreen() {
             modifier = Modifier
                 .fillMaxSize()
                 .windowInsetsPadding(WindowInsets.safeDrawing)
-                .padding(horizontal = 60.dp),
+                .padding(horizontal = 48.dp),
             horizontalAlignment = Alignment.CenterHorizontally,
             verticalArrangement = Arrangement.spacedBy(
                 space = 24.dp,

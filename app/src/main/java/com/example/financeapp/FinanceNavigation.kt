@@ -14,13 +14,13 @@ import com.example.financeapp.coroutines.AsyncTransactionsViewModel
 import com.example.financeapp.legacy2.LEGACY2_ROUTE
 import com.example.financeapp.legacy2.legacy2Graph
 
-private const val ASYNC_TRANSACTIONS_ROUTE = "async-transactions"
+private const val ASYNC_TRANSACTIONS_ROUTE = "async_flow_demo"
 
 @Composable
 @Suppress("FunctionNaming")
 internal fun FinanceNavigation() {
     val navController = rememberNavController()
-    var showLegacyBalance by rememberSaveable { mutableStateOf(true) }
+    var balanceVisible by rememberSaveable { mutableStateOf(true) }
 
     NavHost(navController = navController, startDestination = ASYNC_TRANSACTIONS_ROUTE) {
         composable(ASYNC_TRANSACTIONS_ROUTE) {
@@ -35,8 +35,8 @@ internal fun FinanceNavigation() {
         }
         legacy2Graph(
             navController = navController,
-            showBalance = { showLegacyBalance },
-            onShowBalanceChange = { showLegacyBalance = it },
+            showBalance = { balanceVisible },
+            onShowBalanceChange = { balanceVisible = it },
         )
     }
 }
